@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Arijit Singh", "emoji": "🎤", "genre": "Bollywood" },
+  { "id": 2, "name": "Ed Sheeran", "emoji": "🎸", "genre": "Pop" },
+  { "id": 3, "name": "Taylor Swift", "emoji": "🎧", "genre": "Country/Pop" },
+  { "id": 4, "name": "Imagine Dragons", "emoji": "🥁", "genre": "Rock" },
+  { "id": 5, "name": "Shreya Ghoshal", "emoji": "🎼", "genre": "Classical" },
+  { "id": 6, "name": "The Weeknd", "emoji": "🕶️", "genre": "R&B" },
+  { "id": 7, "name": "Drake", "emoji": "🦉", "genre": "Hip Hop" },
+  { "id": 8, "name": "Adele", "emoji": "🎹", "genre": "Soul" },
+  { "id": 9, "name": "Post Malone", "emoji": "🚬", "genre": "Hip Hop/Rock" },
+  { "id": 10, "name": "Bruno Mars", "emoji": "🕺", "genre": "Funk/Pop" },
+  { "id": 11, "name": "Dua Lipa", "emoji": "💃", "genre": "Disco Pop" },
+  { "id": 12, "name": "Coldplay", "emoji": "🌈", "genre": "Alternative" }
+]

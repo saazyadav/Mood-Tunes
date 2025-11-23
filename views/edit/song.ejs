@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Song</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home-layout">
+
+  <%- include('partials/sidebar') %>
+
+  <main class="content">
+    <h2>✏️ Edit Song Details</h2>
+    
+    <div class="form-card">
+        <form action="/liked/update/<%= song._id %>" method="POST">
+            <label>Song Title:</label>
+            <input type="text" name="title" value="<%= song.title %>" required>
+            
+            <label>Artist Name:</label>
+            <input type="text" name="artist" value="<%= song.artist %>" required>
+            
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">💾 Save Changes</button>
+            <a href="/liked" style="color: white; display: block; margin-top: 10px; text-align: center;">Cancel</a>
+        </form>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "likedSongs": [
+    {
+      "title": "Black Ride",
+      "artist": "DNW",
+      "file": "music/Black_Ride.mp3"
+    },
+    {
+      "title": "HA HA HA",
+      "artist": "DNW",
+      "file": "music/Ha Ha Ha(KoshalWorld.Com).mp3"
+    },
+    {
+      "title": "ILLEGAL",
+      "artist": "DNW",
+      "file": "music/Illegal(KoshalWorld.Com).mp3"
+    },
+    {
+      "title": "Maruti",
+      "artist": "DNW",
+      "file": "music/Maruti.mp3"
+    },
+    {
+      "title": "Knife Brows",
+      "artist": "DNW",
+      "file": "music/Knife Brows(KoshalWorld.Com).mp3"
+    }
+  ]
+}

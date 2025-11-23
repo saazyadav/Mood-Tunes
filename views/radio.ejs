@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio - MoodTunes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home-layout">
+  
+  <%- include('partials/sidebar.ejs') %>
+
+  <main class="content">
+    <h2>🎧 Live Radio Channels</h2>
+    <div id="radioContainer" class="radio-cards"></div>
+  </main>
+
+  <footer class="player">
+    <div>Now Playing: <span id="currentSong">None</span></div>
+    <div class="controls">⏮ ⏯ ⏭ 🔊</div>
+    <div class="progress">
+      <span>0:00</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span>3:20</span>
+    </div>
+  </footer>
+
+  <script>
+    // Fetch songs from JSON file
+    // Assuming radio.json is in your 'public' folder
+    fetch("/radio.json")
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById("radioContainer");
+        data.stations.forEach(station => {
+          const card = document.createElement("div");
+          card.className = "radio-card";
+          card.innerHTML = `
+            <h3>${station.name}</h3>
+            <p>${station.desc}</p>
+            <audio controls>
+              <source src="${station.file}" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          `;
+          container.appendChild(card);
+        });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloaded Songs - MoodTunes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">🎵 MoodTunes</h2>
+    <nav>
+      <a href="home.html">🏠 Home</a>
+      <a href="home.html">🔍 Search</a>
+      <a href="library.html">📚 Your Library</a>
+      <a href="moods.html">🎭 Browse by Mood</a>
+      <a href="radio.html">📻 Radio</a>
+      <a href="liked.html">❤️ Liked Songs</a>
+      <a href="downloaded.html" class="active">⬇️ Downloaded</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="content">
+    <h2>⬇️ Downloaded Songs</h2>
+    <div id="download-list" class="cards"></div>
+  </main>
+
+  <!-- Player -->
+  <footer class="player">
+    <div>Rao Sahab Retro - Vikram Sarkar</div>
+    <div class="controls">⏮ ⏯ ⏭ 🔊</div>
+    <div class="progress">
+      <span>1:05</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span>4:00</span>
+    </div>
+  </footer>
+  <script>
+  // OOP: Song Object
+  class DownloadedSong {
+    constructor(id, title, artist) {
+      this.id = id;
+      this.title = title;
+      this.artist = artist;
+    }
+
+    render() {
+      // Note the 'onclick' calling a global function
+      return `
+        <div class="card" id="song-${this.id}">
+            <strong>${this.title}</strong><br>
+            <small>${this.artist}</small>
+            <br><br>
+            <button onclick="songManager.removeSong(${this.id})" style="background:red; border:none; color:white; padding:5px; cursor:pointer;">🗑 Remove</button>
+        </div>
+      `;
+    }
+  }
+
+  // OOP: Manager Object (Singleton pattern)
+  const songManager = {
+    songs: [
+      { id: 101, title: "Perfect", artist: "Ed Sheeran" },
+      { id: 102, title: "On My Way", artist: "Alan Walker" },
+      { id: 103, title: "Senorita", artist: "Shawn Mendes" },
+      { id: 104, title: "Tum Hi Ho", artist: "Arijit Singh" },
+      { id: 105, title: "Believer", artist: "Imagine Dragons" }
+    ],
+
+    init: function() {
+      const container = document.getElementById('download-list');
+      container.innerHTML = ""; // Clear current
+      this.songs.forEach(s => {
+        const songObj = new DownloadedSong(s.id, s.title, s.artist);
+        container.innerHTML += songObj.render();
+      });
+    },
+
+    removeSong: function(id) {
+      // Filter out the deleted song
+      this.songs = this.songs.filter(s => s.id !== id);
+      // Re-render the list
+      this.init();
+      alert("Song removed from downloads!");
+    }
+  };
+
+  // Initialize on load
+  songManager.init();
+</script>
+  <script src="main.js"></script>
+</body>
+</html>

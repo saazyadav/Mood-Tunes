@@ -1,0 +1,24 @@
+{
+  "stations": [
+    {
+      "name": "🎤 Bollywood Beats",
+      "desc": "Enjoy nonstop Bollywood hits!",
+      "file": "music/7.7 Magnitude - Karan Aujla.mp3"
+    },
+    {
+      "name": "🎸 Pop Hits",
+      "desc": "Listen to trending international pop!",
+      "file": "music/Boyfriend - Karan Aujla.mp3"
+    },
+    {
+      "name": "🎧 Lo-Fi Chill",
+      "desc": "Relax with smooth lo-fi beats.",
+      "file": "music/Daytona - Karan Aujla.mp3"
+    },
+    {
+      "name": "🎹 Classical Waves",
+      "desc": "Soothing classical music for the soul.",
+      "file": "music/For A Reason - Karan Aujla.mp3"
+    }
+  ]
+}

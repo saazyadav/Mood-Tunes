@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liked Songs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home-layout">
+  
+  <%- include('partials/sidebar.ejs') %>
+
+  <main class="content">
+    <h2>❤️ Your Liked Songs (MongoDB CRUD)</h2>
+
+    <div class="form-card" style="margin-bottom: 20px; max-width: 100%;">
+        <h3>➕ Add a New Song</h3>
+        <form action="/liked/add" method="POST" style="display: flex; gap: 10px;">
+            <input type="text" name="title" placeholder="Song Title" required>
+            <input type="text" name="artist" placeholder="Artist Name" required>
+            <button type="submit" class="btn-primary">Add Song</button>
+        </form>
+    </div>
+
+    <div class="song-list">
+        <% if (songs.length === 0) { %>
+            <p>No songs in database yet. Add one above!</p>
+        <% } else { %>
+            <% songs.forEach(song => { %>
+                <div class="song-card" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #222; margin-bottom: 10px; border-radius: 8px;">
+                    <div>
+                        <h3><%= song.title %></h3>
+                        <p><%= song.artist %></p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <a href="/liked/edit/<%= song._id %>" class="btn-pill pill yellow" style="text-decoration: none; padding: 5px 15px;">✏️ Edit</a>
+                        
+                        <form action="/liked/delete/<%= song._id %>" method="POST" style="margin: 0;">
+                            <button type="submit" class="btn-pill pill pink" style="cursor: pointer;">🗑 Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+  </main>
+</body>
+</html>

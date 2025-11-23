@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodTunes - Home</title>
+  <link rel="stylesheet" href="/style.css"> 
+</head>
+<body class="home-layout">
+  <div class="wrapper">
+  
+  <%- include('partials/sidebar.ejs') %> 
+
+  <main class="content">
+    <div class="top-bar">
+      <input type="text" placeholder="What do you want to listen to?">
+      <div class="top-nav">
+        <a href="/home" class="active">Home</a>
+        <a href="/moods">Moods</a>
+        <a href="/home">Search</a>
+      </div>
+    </div>
+
+    
+    <h2>Good afternoon</h2>
+
+    <div class="quick-play">
+      <button class="pill pink">Liked Songs ▶</button>
+      <button class="pill green">Recently Played ▶</button>
+      <button class="pill blue">Made for You ▶</button>
+      <button class="pill orange">Downloaded ▶</button>
+      <button class="pill purple">Top Charts ▶</button>
+      <button class="pill yellow">New Releases ▶</button>
+    </div>
+
+    <section>
+      <h3>Featured Playlists <a href="#">See all</a></h3>
+      <div class="cards">
+        <div class="card">Today’s Top Hits</div>
+        <div class="card">Chill Vibes</div>
+        <div class="card">Workout Mix</div>
+        <div class="card">Focus Flow</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Recently Played <a href="#">See all</a></h3>
+      <div class="cards">
+        <div class="card">Blinding Lights</div>
+        <div class="card">Levitating</div>
+        <div class="card">Good 4 U</div>
+        <div class="card">Stay</div>
+        <div class="card">Anti-Hero</div>
+        <div class="card">As It Was</div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <footer class="player">
+    <div>🎶 Now Playing: 7.7 Magnitude - Karan Aujla</div>
+    <div class="controls">⏮ ⏯ ⏭ 🔊</div>
+    <div class="progress">
+      <audio controls autoplay>
+        <source src="music/7.7 Magnitude - Karan Aujla.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </footer>
+  <script src="/main.js"></script>
+</body>
+</html>

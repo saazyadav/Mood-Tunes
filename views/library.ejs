@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Library - MoodTunes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home-layout">
+  
+  <%- include('partials/sidebar.ejs') %>
+
+  <main class="content">
+    <h2>Your Favourite Artists</h2>
+    <div id="artistContainer" class="cards"></div>
+  </main>
+
+  <footer class="player">
+    <div>Rao Sahab Retro - Vikram Sarkar</div>
+    <div class="controls">⏮ ⏯ ⏭ 🔊</div>
+    <div class="progress">
+      <span>2:14</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span>3:20</span>
+    </div>
+  </footer>
+
+  <script>
+  // 1. THE BLUEPRINT (Class)
+  class ArtistCard {
+    constructor(data) {
+      this.name = data.name;
+      this.emoji = data.emoji;
+      this.genre = data.genre;
+    }
+
+    // Method: Generates the HTML string for one card
+    createHTML() {
+      return `
+        <div class="card" onclick="alert('You selected ${this.name}!')">
+            <div style="font-size: 3rem;">${this.emoji}</div>
+            <h3>${this.name}</h3>
+            <p style="font-size: 0.8rem; color: #aaa;">${this.genre}</p>
+        </div>
+      `;
+    }
+  }
+
+  // 2. THE MANAGER (Class to handle Logic)
+  class LibraryManager {
+    constructor(containerId, dataUrl) {
+      this.container = document.getElementById(containerId);
+      this.url = dataUrl;
+    }
+
+    // Method: Fetch data and render
+    async init() {
+      try {
+        const response = await fetch(this.url);
+        const data = await response.json();
+        
+        // Clear loading text
+        this.container.innerHTML = '';
+
+        // Loop through data, create Objects, and Render
+        data.forEach(artistData => {
+          const artistObj = new ArtistCard(artistData); // Instantiate Class
+          this.container.innerHTML += artistObj.createHTML();
+        });
+
+      } catch (error) {
+        console.error("Error loading artists:", error);
+        this.container.innerHTML = "<p>Sorry, could not load artists.</p>";
+      }
+    }
+  }
+
+  // 3. EXECUTION
+  const manager = new LibraryManager('artistContainer', '/artists.json'); 
+  manager.init();
+  </script>
+</body>
+</html>
